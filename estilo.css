@@ -1,0 +1,304 @@
+```css
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap');
+
+/* ==========================================================================
+   PALETA
+   ========================================================================== */
+
+:root {
+
+  --color-primario: #1F4E79;
+  --color-primario-suave: #4A6FA5;
+
+  --color-texto: #1F2937;
+  --color-texto-secundario: #4B5563;
+
+  --color-fondo: #FFFFFF;
+  --color-fondo-suave: #F8FAFC;
+
+  --color-borde: #D1D5DB;
+
+  --color-codigo: #F5F7FA;
+
+  --sombra-suave: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   DOCUMENTO GENERAL
+   ========================================================================== */
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.75;
+  font-size: 18px;
+}
+
+main.content {
+  max-width: 900px;
+}
+
+/* ==========================================================================
+   TITULOS
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--color-primario);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 3px solid var(--color-borde);
+  padding-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+h3 {
+  font-size: 1.35rem;
+  margin-top: 2rem;
+}
+
+h4 {
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   TEXTO
+   ========================================================================== */
+
+p {
+  color: var(--color-texto);
+  margin-bottom: 1rem;
+}
+
+li {
+  color: var(--color-texto);
+}
+
+strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   ENLACES
+   ========================================================================== */
+
+a {
+  color: var(--color-primario);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   ECUACIONES
+   ========================================================================== */
+
+.math.display {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.katex-display,
+.MathJax_Display {
+  overflow-x: auto;
+  padding: 0.75rem 0;
+}
+
+/* ==========================================================================
+   TABLAS
+   ========================================================================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+thead {
+  background: var(--color-fondo-suave);
+}
+
+th {
+  color: var(--color-primario);
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border: 1px solid var(--color-borde);
+}
+
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* ==========================================================================
+   FIGURAS
+   ========================================================================== */
+
+.figure,
+.quarto-figure {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.figure-caption,
+.figcaption {
+  color: var(--color-texto-secundario);
+  font-size: 0.95rem;
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+/* ==========================================================================
+   CODIGO
+   ========================================================================== */
+
+pre {
+  background: var(--color-codigo);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+code {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9em;
+}
+
+pre code {
+  background: transparent;
+}
+
+/* ==========================================================================
+   CALLOUTS
+   ========================================================================== */
+
+.callout {
+  border-radius: 10px;
+  border-left: 5px solid var(--color-primario);
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  background: var(--color-fondo-suave);
+  box-shadow: var(--sombra-suave);
+}
+
+.callout-title {
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+/* ==========================================================================
+   BLOCKQUOTES
+   ========================================================================== */
+
+blockquote {
+  border-left: 4px solid var(--color-borde);
+  padding-left: 1rem;
+  color: var(--color-texto-secundario);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   BIBLIOGRAFIA
+   ========================================================================== */
+
+#refs {
+  font-size: 0.95rem;
+}
+
+.csl-entry {
+  margin-bottom: 0.75rem;
+}
+
+/* ==========================================================================
+   TARJETAS
+   ========================================================================== */
+
+.tarjeta-blanca {
+  background: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.tarjeta-blanca h3 {
+  color: var(--color-primario);
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   IDEA CENTRAL
+   ========================================================================== */
+
+.idea-central {
+
+  background: var(--color-fondo-suave);
+
+  border-left: 5px solid var(--color-primario);
+
+  border-radius: 10px;
+
+  padding: 1rem 1.25rem;
+
+  margin: 2rem 0;
+
+  box-shadow: var(--sombra-suave);
+
+  color: var(--color-texto);
+}
+
+.idea-central::before {
+
+  content: "CONCEPTO CLAVE";
+
+  display: block;
+
+  color: var(--color-texto-secundario);
+
+  font-size: 0.8rem;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   REGLA HORIZONTAL
+   ========================================================================== */
+
+hr {
+
+  border: none;
+
+  border-top: 1px solid var(--color-borde);
+
+  margin-top: 3rem;
+
+  margin-bottom: 3rem;
+}
+```

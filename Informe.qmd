@@ -1,0 +1,41 @@
+---
+title: "COMPUTARIZED ADAPTATIVE TESTING"
+author:
+  - "María Paula Camargo Rincón"
+  - "Simón Alejandro Rodríguez Toquica"
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    number-sections: false
+    number-depth: 5
+    code-fold: true
+    embed-resources: true
+    theme: cosmo
+    css: estilo.css
+    mainfont: sans-serif
+    fontsize: 1.05rem
+editor: visual
+bibliography: bibliografia.bib
+---
+
+
+# Introducción
+
+Los tests tradicionales o convencionales (TC) de lápiz y papel operaban bajo un formato **lineal, cerrado y estático**, regido por la lógica de **"todos los ítems para todos los sujetos"** dentro de una rutina fija de número de ítems y tiempo @renom1993. Su diseño y análisis se sustentaban en la **Teoría Clásica de los Tests (TCT)** (o teoría de la puntuación verdadera), formalizada matemáticamente en obras como la de Gulliksen (1950) y Lord y Novick (1968), donde la unidad fundamental de análisis era el test completo y la puntuación básica solía ser el número de aciertos o una fórmula corregida por azar @wainer2000. Durante el siglo XX, la evaluación optó mayoritariamente por la administración masiva y estandarizada (como el *College Board* o el *SAT*), priorizando la uniformidad del entorno y la reducción de costes frente a la evaluación individualizada @vanderlinden2000.
+
+Los test tradicionales presentaban las siguientes limitantes:
+
+- **Ineficiencia y falta de adaptación:** Aplicar exactamente el mismo material a todos los examinados resulta poco útil cuando los ítems son demasiado fáciles para los más capaces o demasiado difíciles para los menos capaces, ya que en ambos extremos se obtiene muy poca información sobre la capacidad real del sujeto @renom1993.
+- **Longitud excesiva, fatiga y rechazo:** Tras la introducción de las máquinas de corrección automática a finales de los años treinta, las pruebas colectivas tendieron a alargarse considerablemente, lo que generó fatiga, ansiedad y un creciente rechazo público hacia los tests de lápiz y papel @renom1993.
+- **Precisión desigual en los extremos:** La TCT asume que el error de medida es constante para todas las puntuaciones; sin embargo, la Teoría de Respuesta al Ítem (TRI) demostró que los tests convencionales son menos precisos en los extremos de la escala (niveles muy altos o muy bajos de aptitud), ya que suelen diseñarse para medir de forma óptima alrededor de la media @wainer2000.
+- **Rigidez en el formato y la administración:** Los tests lineales dependían de hojas de respuestas físicas (con riesgos de errores de borrado, marcado involuntario o extravío), imponían límites de tiempo uniformes que mezclaban velocidad y potencia, y no permitían adaptar el ritmo ni aprovechar recursos multimedia o interactivos @vanderlinden2000.
+- **Separación entre selección y estimación:** En las pruebas lineales, la selección de los ítems y la estimación de la habilidad del examinado se realizaban de forma separada y posterior a la aplicación @vanderlinden2000.
+
+# Resumen
+
+# Antecedetes
+
+# Definiciones
+
+# Referencias
