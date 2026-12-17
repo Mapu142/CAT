@@ -19,10 +19,9 @@ editor: visual
 bibliography: bibliografia.bib
 ---
 
-
 # Introducción
 
-Los tests tradicionales o convencionales (TC) de lápiz y papel operaban bajo un formato **lineal, cerrado y estático**, regido por la lógica de **"todos los ítems para todos los sujetos"** dentro de una rutina fija de número de ítems y tiempo @renom1993. Su diseño y análisis se sustentaban en la **Teoría Clásica de los Tests (TCT)** (o teoría de la puntuación verdadera), formalizada matemáticamente en obras como la de Gulliksen (1950) y Lord y Novick (1968), donde la unidad fundamental de análisis era el test completo y la puntuación básica solía ser el número de aciertos o una fórmula corregida por azar @wainer2000. Durante el siglo XX, la evaluación optó mayoritariamente por la administración masiva y estandarizada (como el *College Board* o el *SAT*), priorizando la uniformidad del entorno y la reducción de costes frente a la evaluación individualizada @vanderlinden2000.
+Los tests tradicionales o convencionales (TC) de lápiz y papel operaban bajo un formato **lineal, cerrado y estático**, regido por la lógica de **"todos los ítems para todos los sujetos"** dentro de una rutina fija de número de ítems y tiempo (@renom1993). Su diseño y análisis se sustentaban en la **Teoría Clásica de los Tests (TCT)** (o teoría de la puntuación verdadera), formalizada matemáticamente en obras como la de Gulliksen (1950) y Lord y Novick (1968), donde la unidad fundamental de análisis era el test completo y la puntuación básica solía ser el número de aciertos o una fórmula corregida por azar (@wainer2000). Durante el siglo XX, la evaluación optó mayoritariamente por la administración masiva y estandarizada (como el *College Board* o el *SAT*), priorizando la uniformidad del entorno y la reducción de costes frente a la evaluación individualizada @vanderlinden2000.
 
 Los test tradicionales presentaban las siguientes limitantes:
 
@@ -32,111 +31,270 @@ Los test tradicionales presentaban las siguientes limitantes:
 - **Rigidez en el formato y la administración:** Los tests lineales dependían de hojas de respuestas físicas (con riesgos de errores de borrado, marcado involuntario o extravío), imponían límites de tiempo uniformes que mezclaban velocidad y potencia, y no permitían adaptar el ritmo ni aprovechar recursos multimedia o interactivos @vanderlinden2000.
 - **Separación entre selección y estimación:** En las pruebas lineales, la selección de los ítems y la estimación de la habilidad del examinado se realizaban de forma separada y posterior a la aplicación @vanderlinden2000.
 
-
 # Antecedetes
 
+- Aunque no hay una fecha clara, se estima que antes del siglo XX, los examenes orales ya representaban una raíz conceptual de la evaluación adaptativa, y es porque en estos, los examinadores ajustaban sus preguntas de acuerdo con la impresión sobre el nivel de conocimiento del evaluado (@vanderlinden2000).
 
-# Objetivo
+- En 1905 sale la Escala de inteligencia de Binet y Simon, la que cual es considerada hoy en día como el primer test adaptativo formal (@weiss1982), y eso es porque clasificó los ítems por edad mental para que el examinador seleccionara las siguientes preguntas según las respuestas previas del evaluado (@vanderlinden2000).
+
+- En 1950 Se publicó el primer gran compendio formal de métodos psicométricos para construir, puntuar e interpretar tests lineales, como lo fueron los exámenes del College Board (1902) y **Scholastic Aptitude Test** **(SAT)** (1926). Esto estableció el marco clásico cuyas limitaciones motivaron el desarrollo de la Teoría de Respuesta al Ítem (TRI) (@wainer2000).
+
+- A mediados de 1950 William Turnbull utilizó por primera vez la expresión *Tailored Testing*, lo que se traduce como *test a medida* (renom1993), lo que introdujo la denominación temprana para las evaluaciones ajustadas individualmente al examinado.
+
+- De acuerdo con @vanderlinden2000 y @wainer2000 en 1960 Georg Rasch publicó su modelo logístico de un parámetro (1-PL) para pruebas de inteligencia y rendimiento, sentando una de las bases matemáticas de la TRI al situar personas e ítems sobre un continuo común.
+
+- Luego en 1965 los ordenadores todavía no eran lo suficientemente velocez, así que, de acuerdo con @vanderlinden2000, Cronbach y Gleser formalizaron el test en dos etapas como una alternativa adaptativa aplicable en papel y lápiz ante la lentitud de los primeros ordenadores, fue importante para la historia del CAT ya que permitió ajustar la dificultad de una segunda etapa según el rendimiento en la primera. (@wainer2000)
+
+- En 1968 se formalizó la teoría clásica e incorporó cinco capítulos de Allan Birnbaum que fundaron la TRI moderna, demostrando que el ítem óptimo maximiza la discriminación e iguala su dificultad a la habilidad (@wainer2000).
+
+- Así mismo en 1969 Owen desarrolló un método bayesiano secuencial que aproxima la distribución posterior de la habilidad (@vanderlinden2000), lo que facilitó la estimación rápida y la selección de ítems cuando la capacidad de cómputo aún era limitada.
+
+- 1970-1971 Lord formuló la estructura algorítmica "inicio-continuación-final" y métodos de ramificación para pruebas individualizadas a gran escala (@renom1993).
+
+- De acuerdo con @weiss1982 1973-1975 Weiss diseñó el test adaptativo estratificado (*stradaptive*, 1973) y, junto a Larkin, el modelo piramidal para estructurar bancos de ítems sin estimación TRI en tiempo real.
+
+- En 1974, de acuerdo con @renom1993, Mark Reckase desarrolló el primer programa de ordenador que unificó el diseño, la aplicación y el análisis de ítems en formato CAT. Marcó el inicio de la automatización integral del proceso adaptativo.
+
+# Objetivo del CAT
 
 El propósito principal de implementar un CAT es obtener de forma eficiente una estimación precisa de la habilidad o rasgo latente ($\theta$) del examinado, adaptando la prueba a su nivel para presentarle ítems particularmente informativos y maximizar así la precisión de la medida para un tiempo de evaluación dado @wainer2000.
 
 En programas de evaluación de alto impacto (*high stakes*), Davey y Parshall (@vanderlinden2000) señalan al menos tres objetivos específicos que persigue el CAT:
 
-1. **Maximizar la eficiencia del test:** Seleccionar los ítems más apropiados para cada evaluado, reduciendo en promedio el número de ítems necesarios para ubicar al individuo en el continuo latente y logrando pruebas cortas y precisas.
+1.  **Maximizar la eficiencia del test:** Seleccionar los ítems más apropiados para cada evaluado, reduciendo en promedio el número de ítems necesarios para ubicar al individuo en el continuo latente y logrando pruebas cortas y precisas.
 
-2. **Garantizar la equivalencia de constructo y contenido:** Asegurar que la prueba mida el mismo compuesto de rasgos en todos los examinados mediante el control de características no estadísticas de los ítems, como el contenido, el formato y las demandas cognitivas.
+2.  **Garantizar la equivalencia de constructo y contenido:** Asegurar que la prueba mida el mismo compuesto de rasgos en todos los examinados mediante el control de características no estadísticas de los ítems, como el contenido, el formato y las demandas cognitivas.
 
-3. **Proteger la seguridad del banco de ítems:** Controlar las tasas de exposición o administración de los ítems para evitar que se vuelvan de conocimiento público en evaluaciones continuas.
+3.  **Proteger la seguridad del banco de ítems:** Controlar las tasas de exposición o administración de los ítems para evitar que se vuelvan de conocimiento público en evaluaciones continuas.
 
 Según destacan @vanderlinden2000, estos tres objetivos compiten directamente entre sí: imponer restricciones de contenido y de control de exposición exige pruebas más largas que si solo operara el criterio de eficiencia estadística, por lo que gran parte del diseño de un CAT consiste en equilibrar estas tres metas.
 
 Adicionalmente, en términos psicométricos, el CAT busca alcanzar una precisión de medida uniforme a lo largo de la escala de habilidad. Frente a los tests fijos, donde la precisión varía según el nivel de $\theta$, un CAT con regla de parada de longitud variable permite mantener una varianza de error aproximadamente constante y una función de información relativamente plana en todo el rango de habilidad relevante de la población (@wainer2000). Por último, en el ámbito específico de los tests adaptativos de dominio o maestría (AMT y ASMT), el objetivo es clasificar con precisión a los examinados como competentes (masters) o no competentes (non-masters) respecto a un punto de corte $\theta_c$ en el continuo latente, minimizando los errores de clasificación y, en los enfoques secuenciales bayesianos, teniendo en cuenta explícitamente el coste de administración por cada observación (@vanderlinden2000).
 
+# Fundamentos psicométricos
+
+## Teoría de respuesta al ítem (TRI)
+
+La **Teoría de Respuesta al Ítem (TRI)** es una familia de modelos matemáticos que describen lo que ocurre cuando un examinado se enfrenta a un ítem, expresando la probabilidad de una respuesta correcta en función de la interacción entre las características del ítem y la habilidad del sujeto (@wainer2000).
+
+En el contexto de los Tests Adaptativos Informatizados (CAT), la TRI reemplaza necesariamente a la Teoría Clásica de los Tests (TCT) por tres razones fundamentales:
+
+1.  **Puntuación en una escala común con distintos ítems:** En los tests convencionales de la TCT todos los sujetos responden exactamente al mismo conjunto fijo de ítems y su puntuación suele ser el número de aciertos. En un CAT, cada examinado recibe un subconjunto diferente de ítems adaptado a su nivel y acierta aproximadamente la mitad de ellos, lo que vuelve inútil el conteo simple de aciertos; la TRI permite situar a todos los evaluados en una misma métrica continua ($\theta$) independientemente de los ítems administrados.
+
+2.  **Superación del supuesto de error constante:** La TCT asume que el Error Estándar de Medida (EEM) es constante para todas las puntuaciones del test. Sin embargo, la TRI demuestra que la precisión varía según el nivel de habilidad y permite cuantificarla punto por punto mediante la Función de Información (@renom1993).
+
+3.  **Selección adaptativa en tiempo real:** Una vez calibrados los ítems con un modelo TRI, sus parámetros especifican completamente su comportamiento, lo que permite al algoritmo calcular qué ítem del banco aporta mayor información dada una estimación provisional de la habilidad del examinado (@wainer2000).
+
+### Rasgo latente ($\theta$)
+
+La TRI postula una dimensión única y no observable de conocimiento o aptitud subyacente (como competencia verbal, facilidad matemática o memoria espacial) sobre la cual se ubican tanto la dificultad de los ítems ($b$) como la competencia o habilidad de cada examinado ($\theta$). Por convención, la escala de $\theta$ suele estandarizarse con media $0$ y varianza (o desviación estándar) igual a $1$ en la población de referencia utilizada para calibrar los ítems (@wainer2000).
+
+### Modelos logísticos: 1PL, 2PL y 3PL
+
+Los modelos logísticos unidimensionales modelan la probabilidad $P(\theta)$ de responder correctamente un ítem dicotómico ($0$ o $1$) utilizando hasta tres parámetros del ítem (@vanderlinden2000):
+
+- $b$ (dificultad): Posición del ítem en la escala $\theta$ correspondiente al punto de inflexión de la curva; indica el nivel de habilidad requerido para responderlo.
+
+- $a$ (discriminación): Proporcional a la pendiente de la curva en su punto de inflexión; expresa la capacidad del ítem para diferenciar entre examinados con habilidad inferior o superior a $b$.
+
+- $c$ (pseudo-azar o conjetura): Asíntota inferior de la curva; representa la probabilidad de que un examinado con habilidad muy baja acierte el ítem por azar (propio de ítems de opción múltiple).
+
+Las expresiones matemáticas son:
+
+- **Modelo 1PL (o de Rasch):** $P(\theta) = \frac{1}{1 + e^{-(\theta - b)}}$. Evalúa únicamente la dificultad ($b$), asumiendo igual discriminación para todos los ítems y ausencia de azar ($c = 0$).
+
+- **Modelo 2PL:** $P(\theta) = \frac{1}{1 + e^{-a(\theta - b)}}$ (o incluyendo la constante de escala $D$: $P_i(\theta) = \frac{1}{1 + e^{-D a_i(\theta - b_i)}}$). Evalúa discriminación ($a$) y dificultad ($b$), fijando $c = 0$.
+
+- **Modelo 3PL:** $P(\theta) = c + \frac{1 - c}{1 + e^{-a(\theta - b)}}$ (o con el factor $1.7$: $P(\theta) = c_i + (1 - c_i)\{1 + \exp[-1.7 a_i(\theta - b_i)]\}^{-1}$). Evalúa los tres parámetros: $a$, $b$ y $c$.
+
+**¿Cuál suele preferirse?**
+
+@wainer2000 indican que el 3PL es el modelo más comúnmente aplicado en evaluaciones a gran escala. Aunque en un CAT bien calibrado el examinado rara vez enfrenta ítems demasiado difíciles (lo que reduce la necesidad de adivinar), el parámetro $c$ sigue siendo muy ventajoso al inicio del test (cuando aún no se conoce bien $\theta$) y durante la calibración en línea de ítems nuevos intercalados al azar.
+
+De forma similar @vanderlinden2000 adoptan el 3PL como modelo de referencia general para formular la selección de ítems y estimación en CAT y en aplicaciones como el GMAT; no obstante, señalan que en investigaciones específicas (como estudios de ajuste de personas o person-fit) se prefiere el 2PL por ser más flexible que el 1PL sin sufrir las dificultades de estimación del parámetro $c$.
+
+Sin embargo @renom1993 recoge la recomendación práctica de McKinley y Reckase (1983a, b): usar **1PL (Rasch)** en bancos y muestras pequeñas por economía y simplicidad (destacando que gran parte del software y experiencias iniciales en TAC se basaron en él), y preferir el **3PL** en bancos grandes (alrededor de 400 ítems y más de 3,000 examinados).
+
+### Funciones características e información
+
+También llamada función de respuesta al ítem o línea de traza (@wainer2000), es la representación gráfica de $P(\theta)$, es decir, una función de regresión no lineal que muestra cómo varía la probabilidad de acertar un ítem (eje vertical, de $0$ a $1$) a lo largo de la escala de rasgo latente $\theta$ (eje horizontal)
+
+Visualmente se interpreta a través de tres rasgos:
+
+- Tendencia creciente: La curva crece de izquierda a derecha, reflejando que a mayor habilidad $\theta$, mayor probabilidad de acierto.
+
+- Posición horizontal ($b$): Indica el nivel de dificultad; los ítems fáciles se sitúan a la izquierda y los difíciles a la derecha. En el 1PL y 2PL, $b$ corresponde al valor de $\theta$ donde $P(\theta) = 0.5$; en el 3PL, corresponde al punto de inflexión a la altura $(1 + c)/2$ (por ejemplo, si $c = 0.2$, la probabilidad en $\theta = b$ es $0.6$).
+
+- Inclinación ($a$) y piso inferior ($c$): Cuanto mayor es $a$, más empinada es la pendiente en el punto de inflexión y mejor discrimina el ítem alrededor de $b$. En el 3PL, en lugar de caer hasta $0$ en habilidades muy bajas, la curva se estabiliza en una asíntota horizontal igual a $c$
+
+#### Función de Información del Ítem (FII) y del Test (FIT)
+
+- **Función de Información del Ítem (FII):** es la transformación de la CCI que cuantifica cuánta información aporta un ítem individual para estimar $\theta$ en cada punto de la escala (@renom1993). En el modelo 2PL se expresa como $I_i(\theta) = a_i^2 D^2 P_i(\theta) Q_i(\theta)$ (donde $Q_i = 1 - P_i$), alcanzando su máximo exactamente en $\theta = b_i$. En el modelo 3PL (según la fórmula de Lord, 1970, recogida por Weiss, 1982) (@weiss1982), viene dada por:
+
+$$I(\theta) = \frac{2.89 a_i^2 (1 - c_i)}{\left(c_i + e^{1.7 a_i (\theta - b_i)}\right)\left(1 + e^{-1.7 a_i (\theta - b_i)}\right)^2}$$ En este caso, debido a la posibilidad de azar ($c_i$), el máximo de información se sitúa ligeramente por encima de la habilidad ($\theta < b_i$ óptimo, es decir, el ítem óptimo es algo más difícil que $\theta$).
+
+- **Función de Información del Test (FIT):** es la suma directa de las funciones de información de los ítems administrados:
+
+$$I(\theta) = \sum_j \frac{(P'_j)^2}{P_j(\theta) Q_j(\theta)} = \sum_{i=1}^N I_{\text{ítem}}(\theta)$$
+
+Esta propiedad aditiva, independiente de las respuestas concretas del sujeto, permite sumar la contribución de cada ítem del banco en cualquier nivel de $\theta$.
 
 # Supuestos
 
 La validez de las estimaciones de habilidad y de sus medidas de precisión en un CAT depende estrictamente del cumplimiento de los supuestos de la **Teoría de Respuesta al Ítem (TRI)**. Aunque son los mismos supuestos que en una aplicación lineal, @wainer2000 advierten que **el testing adaptativo depende mucho más fuertemente de ellos y es mucho menos robusto ante sus violaciones** que los tests convencionales. Los supuestos son:
 
-1. Unidimensionalidad: El modelo estándar asume que todos los ítems del banco miden una única dimensión o rasgo latente subyacente ($\theta$), de modo que resulta indiferente qué subconjunto específico de ítems se administre a cada examinado
+1.  **Unidimensionalidad:** El modelo estándar asume que todos los ítems del banco miden una única dimensión o rasgo latente subyacente ($\theta$), de modo que resulta indiferente qué subconjunto específico de ítems se administre a cada examinado
 
-2. Independencia local (IL): Se asume que, una vez controlado el nivel de rasgo latente ($\theta$) del examinado y los parámetros de los ítems, las respuestas a cualquier par de ítems son estadísticamente independientes entre sí. Esto implica que únicamente la habilidad del sujeto determina su respuesta, sin intervención de efectos de fatiga, aprendizaje derivado de ítems anteriores o efectos de contexto y orden.
+2.  **Independencia local (IL):** Se asume que, una vez controlado el nivel de rasgo latente ($\theta$) del examinado y los parámetros de los ítems, las respuestas a cualquier par de ítems son estadísticamente independientes entre sí. Esto implica que únicamente la habilidad del sujeto determina su respuesta, sin intervención de efectos de fatiga, aprendizaje derivado de ítems anteriores o efectos de contexto y orden.
 
-3. **Irrelevancia del orden de presentación (fungibilidad) e invariancia de parámetros:** Se presupone que el orden en que se presentan los ítems no afecta la probabilidad de respuesta y que los mismos parámetros del ítem se aplican a todos los examinados, sin sesgo ni funcionamiento diferencial entre grupos.
+3.  **Irrelevancia del orden de presentación (fungibilidad) e invariancia de parámetros:** Se presupone que el orden en que se presentan los ítems no afecta la probabilidad de respuesta y que los mismos parámetros del ítem se aplican a todos los examinados, sin sesgo ni funcionamiento diferencial entre grupos.Además @wainer2000 señala que los modelos TRI presentan una indeterminación de escala: cualquier transformación lineal simultánea ($a^* = a/A$, $b^* = Ab + B$, $\theta^* = A\theta + B$) produce exactamente las mismas probabilidades de respuesta. Por ello, las estimaciones de parámetros obtenidas en dos muestras independientes de poblaciones distintas no son directamente comparables sin un procedimiento de vinculación (linking) a una escala común.
 
-4. **Conocimiento exacto de los parámetros de los ítems:** Los procedimientos estándar de CAT asumen que los parámetros del banco de ítems son conocidos con certeza y carecen de error de estimación. Cuando los bancos se calibran con muestras pequeñas y existen errores de estimación importantes, la selección óptima puede generar "capitalización del azar" (capitalization on chance), aumentando el error en la estimación final de $\theta$.
+4.  **Conocimiento exacto de los parámetros de los ítems:** Los procedimientos estándar de CAT asumen que los parámetros del banco de ítems son conocidos con certeza y carecen de error de estimación. Cuando los bancos se calibran con muestras pequeñas y existen errores de estimación importantes, la selección óptima puede generar "capitalización del azar" (capitalization on chance), aumentando el error en la estimación final de $\theta$.
 
+5.  **Monotonicidad (función creciente de respuesta al ítem):** asume que la función de respuesta al ítem (CCI) es estrictamente creciente respecto al nivel de habilidad o rasgo latente ($\theta$), es decir que a medida que aumenta la capacidad del examinado, aumenta la probabilidad de responder correctamente.
 
+# Componentes del sistema CAT
 
-# Procesos conceptuales y teóricos
-
-
+Un sistema de **Test Adaptativo Informatizado (CAT / TAI)** opera como un ciclo iterativo en tiempo real, habitualmente coordinado por módulos de software especializados como un controlador central, un gestor de pantalla, un buscador de ítems y un estimador de rasgo, que adapta la evaluación paso a paso
 
 ## Banco de ítems calibrados
 
-Un programa CAT no puede iniciarse sin un banco extenso de ítems previamente calibrados sobre una escala común mediante la TRI (@wainer2000).
+Un programa CAT no puede iniciarse sin un banco extenso de ítems previamente calibrados sobre una escala común mediante la TRI (@barrada2012).
+
+### Tamaño
+
+Para construir un banco funcional, Bunderson, Inouye y Olsen (1989) y Wainer y Mislevy (1990) recomiendan un mínimo de 100 ítems calibrados en muestras de 500 a 1000 sujetos, situándose los tamaños habituales entre 150 y 1500 ítems. Por su parte, Millman y Arter (1984) proponen la regla 1/10: el banco debe contener al menos $10 \times n$ ítems, donde $n$ es la longitud media de la sesión. En programas operativos de gran escala, los bancos suelen ser mayores y Green et al. (1984) aconsejan no calibrar con muestras inferiores a 1000 evaluados (@renom1993).
+
+### Calidad psicométrica
+
+Según @wainer2000, un banco satisfactorio requiere ítems con alta discriminación ($a > 1$), una distribución rectangular de dificultad ($b$) que cubra todo el rango de habilidad poblacional esperado (para lograr mediciones equiprecisas en todos los niveles) y bajos parámetros de azar ($c < 0.2$). Antes de activar el banco, deben depurarse los reactivos con mal ajuste al modelo o baja discriminación.
 
 **Tipos de calibración:**
 
-1. **Calibración inicial:** 
+1.  **Calibración inicial:** es el proceso mediante el cual se estiman por primera vez los parámetros de un banco de ítems que aún no están situados en la escala del sistema, paso imprescindible antes de poner en marcha un CAT. Se da en dos escenarios: cuando la prueba se desarrolla desde cero (*de novo*) o cuando el CAT sustituye a un test tradicional de lápiz y papel (P&amp;P) cuyos ítems solo habían sido calibrados en formato impreso (@wainer2000).
 
-2. **Calibración en línea:**
+Cómo se realiza en la práctica:
 
-El diseño del banco (*blueprint*) se planifica mediante tablas de clasificación multivariadas de atributos categóricos y cuantitativos, junto con simulaciones sobre la distribución esperada de habilidad de la población (@vanderlinden2000). 
+    1. **Aplicación piloto y diseños de anclaje:** Como un banco suele superar el número de ítems que un solo grupo puede responder en una sesión (por ejemplo, entre 200 y 400 ítems), se divide en bloques que se aplican en pruebas piloto (en papel y lápiz o computarizadas no adaptativas) a distintas muestras mediante **diseños de anclaje** (ítems ancla comunes, grupos de anclaje, doble anclaje, diseños en cadena o bloques entrelazados en circuito cerrado).
+    
+    2. **Estimación de parámetros e igualación:** Sobre las respuestas recogidas se estiman los parámetros TRI (siendo la **Máxima Verosimilitud Marginal [MML]** —habitualmente con una variante bayesiana— la técnica más utilizada y recomendada) y luego se equiparan o igualan todos los bloques a una métrica común.
+    
+    3. **Depuración y consolidación:** Antes de declarar la calibración como definitiva, se revisan las curvas características y se descartan los ítems con mal ajuste al modelo o baja discriminación, comprobando que los restantes cubran de forma homogénea la escala de habilidad.
+
+2.  **Calibración en línea:** consiste en estimar los parámetros de ítems nuevos intercalándolos durante las sesiones reales del CAT junto con ítems ya calibrados, con el fin de renovar el banco (retirando reactivos desgastados o sobreexpuestos) sin necesidad de realizar estudios piloto externos.
+
+Cómo funciona en la práctica:
+
+    1. **Siembra de ítems (** **seeding items** **):** Cada examinado recibe uno o dos ítems nuevos (llamados *seeded items*, *ítems plantel* o *ítems semillero*) mezclados entre los ítems operativos del banco.
+    
+    2. Independencia respecto a la puntuación del evaluado: Las respuestas a estos ítems nuevos no se utilizan para calcular la habilidad ($\theta$) del examinado; únicamente se registran para relacionarlas con sus respuestas a los ítems ya calibrados y estimar así los parámetros del ítem nuevo en la escala vigente (extendiendo los métodos MML y bayesianos). En enfoques más dinámicos, incluso se ha planteado partir de una asignación provisional de parámetros que se reestima y estabiliza progresivamente conforme el ítem acumula aplicaciones.
+    
+    3. **Ventajas y precauciones operativas:** Una vez que el CAT está en funcionamiento, la calibración en línea es preferible a calibrar en papel y papel y luego ajustar, ya que evita los **efectos de medio (** **medium effects** **)** —diferencias sistemáticas en la curva del ítem al pasar de papel a pantalla. No obstante, exige cuidar cuántos ítems nuevos se siembran (para reunir muestras suficientes sin sobrecargar al examinado) y dónde se ubican (una ubicación aleatoria es más sencilla, pero un ítem atípicamente fácil o difícil podría desconcertar al candidato)
+
+## Diseño del banco
+
+El *blueprint* es el plano estructural que define cuántos ítems y de qué características deben redactarse antes de construir o ampliar el banco, sirviendo de guía directa para los autores de ítems (@vanderlinden2000).
+
+Para planificarlo de forma óptima, (@vanderlinden2000) describen cinco pasos:
+
+1.  Analizar todas las especificaciones del test y construir una **tabla de clasificación multivariada**, formada por el producto cartesiano de atributos categóricos (contenido, formato, autor) y cuantitativos (extensión, parámetros estadísticos), contemplando además dependencias entre ítems.
+2.  Formular un modelo de programación entera para ensamblar *tests sombra*.
+3.  Estimar la distribución de habilidad de la población objetivo (por ejemplo, a partir de datos históricos).
+4.  Ejecutar simulaciones CAT muestreando examinados de esa distribución y registrando el conteo de ítems seleccionados por celda.
+5.  Calcular el *blueprint* ajustando dichos conteos para proyectar tasas óptimas de exposición.
+
+Dado que al redactar ítems es difícil lograr exactamente los parámetros estadísticos deseados, los autores recomiendan un diseño **secuencial**: redactar y pilotar lotes parciales y recalcular el *blueprint* según las propiedades reales de los ítems ya obtenidos.
 
 ## Regla de inicio (*Starting Rule* / Estimación inicial)
 
 Al comenzar el test, no existen respuestas previas del evaluado. En esta etapa, la estimación por Máxima Verosimilitud (ML) no puede utilizarse porque no produce estimaciones finitas para patrones de respuesta con todos los ítems acertados o todos fallados (@vanderlinden2000). Para resolverlo se recomienda:
 
-+ Inicializar $\theta$ en la media de la población de referencia (habitualmente $\theta = 0.0$)
+- Asignar como estimación inicial la media de la población (habitualmente $\theta = 0.0$) y seleccionar el ítem más informativo en ese punto
 
-+ Fijar un valor inicial pequeño o grande hasta obtener patrones mixtos que permitan estimaciones finitas
+- Valor inicial bajo (motivacional): Iniciar con un nivel de rasgo inferior al promedio o con ítems relativamente fáciles para aumentar la probabilidad de acierto inicial y tranquilizar al examinado
 
-+ Posponer la estimación de habilidad hasta que se haya respondido a un conjunto inicial de ítems
+- Fijación temporal, aplazamiento o método por escalera: Fijar un valor extremo admisible, posponer la estimación hasta reunir un grupo inicial de ítems, aplicar un método por escalera (Dodd, 1990) que sube o baja $\theta$ con cada acierto o fallo hasta lograr un patrón mixto, o emplear temporalmente un estimador bayesiano.
 
-+ Utilizar métodos bayesianos con una distribución *a priori*.
-
-+ Inferir una estimación inicial a partir de variables auxiliares o de antecedentes del examinado, aunque esto conlleva el riesgo de que los candidatos atribuyan su puntuación a las características iniciales asignadas.
+- Inicialización empírica con variables auxiliares: Inferir $\theta$ inicial a partir de covariables del evaluado (como puntuaciones en pruebas previas o nivel educativo). Esto diversifica los ítems iniciales y reduce la sobreexposición, aunque conlleva el riesgo de que el candidato atribuya su resultado a esas variables previas.
 
 ## Método de estimación de la habilidad ($\hat{\theta}$)
 
 En un CAT se distinguen tres momentos de estimación: al inicio, de forma provisional tras cada respuesta para guiar la selección del siguiente ítem, y al final del test para reportar la puntuación definitiva. Los principales métodos son:
 
-1. **Estimación de Máxima Verosimilitud (ML)** (Lord, 1980) y **Máxima Verosimilitud Ponderada (WLE)** (Warm, 1989)
+1.  **Estimación de Máxima Verosimilitud (ML) (Birnbaum, 1968; Lord, 1980):** Encuentra el valor de $\theta$ que maximiza la función de verosimilitud $L(\theta)$ del patrón de respuestas. No asume ninguna distribución a priori, pero no ofrece valores finitos ante patrones constantes.
 
-2. **Métodos Bayesianos:** Combinan la función de verosimilitud con una distribución *a priori*, destacando la media posterior o **EAP (** **Expected a Posteriori** **)** (Bock &amp; Mislevy, 1982) y la moda posterior (MAP).
+2.  **Máxima Verosimilitud Ponderada (WLE) (Warm, 1989):** Variante que corrige el sesgo de la MLE estándar y la supera en aplicaciones adaptativas
 
-3. Algoritmos iterativos: Renom (1993) detalla procedimientos iterativos para reestimar $\theta$ y su error estándar de medida (EEM) tras cada respuesta en modelos de dos parámetros, deteniendo el cálculo cuando la diferencia entre iteraciones sucesivas es inferior a un umbral de convergencia.
+3.  **Métodos Bayesianos:** Combinan la verosimilitud con una distribución a priori poblacional $g(\theta)$ para formar la distribución a posteriori.
+
+    1.  **Máximo a Posteriori (MAP) (Lord, 1986; Mislevy, 1986):** Selecciona la **moda** de la distribución *a posteriori* (coincide con MLE si la distribución *a priori* es uniforme).
+    
+    2. **Esperado a Posteriori (EAP) (Bock y Mislevy, 1982):** Calcula la **media** de la distribución *a posteriori*. Siempre existe bajo una *a priori* propia, no requiere iteraciones (basta una integración numérica) y mostró el menor error cuadrático medio en comparaciones de Wainer y Thissen (1987). No obstante, tanto EAP como otros métodos bayesianos sesgan las estimaciones hacia la media *a priori*, lo cual puede ser contraproducente en tests cortos si la *a priori* está alejada de la habilidad real del sujeto.
+
+4.  **Aproximación de Owen (1969, 1975):** Procedimiento bayesiano secuencial cerrado que asume normalidad en la *a priori* y en la verosimilitud; aunque estos supuestos no se cumplen estrictamente, su rapidez computacional lo hizo muy utilizado como estimador provisional en sistemas híbridos (@wainer2000).
+
+5. **Cálculo iterativo (@renom1993):** Para reestimar $\theta$ y su error estándar tras cada ítem en modelos de dos parámetros, las iteraciones continúan hasta que el cambio entre estimaciones sucesivas es inferior a un umbral de convergencia (p. ej., 0.001)
 
 ## Regla de selección del siguiente ítem
 
-Una vez actualizada la estimación provisional $\hat{\theta}$, el algoritmo selecciona el próximo ítem no administrado del banco:.
+La selección puede operar ítem a ítem (TAI clásico) o por bloques (Tests Multietápicos, Luecht y Nungester, 1998; o *testlets*). Una vez actualizada la estimación provisional $\hat{\theta}$, el algoritmo selecciona el próximo ítem no administrado del banco:
 
-+ Criterio de Máxima Información: Basado en el resultado de Birnbaum (1968), selecciona el ítem que maximiza la función de información $I_i(\hat{\theta})$ en la estimación actual (es decir, el ítem más cercano en dificultad a $\hat{\theta}$ y con mayor discriminación)
 
-+ Criterio de Máxima Información: Basado en el resultado de Birnbaum (1968), selecciona el ítem que maximiza la función de información $I_i(\hat{\theta})$ en la estimación actual (es decir, el ítem más cercano en dificultad a $\hat{\theta}$ y con mayor discriminación).
+- Máxima Información de Fisher: El criterio más extendido; elige del subbanco disponible el ítem que maximiza $I_i(\hat{\theta})$ en la estimación provisional actual (a menudo mediante tablas precalculadas de información). Su debilidad inicial es la "paradoja de atenuación", pues cuando $\hat{\theta}$ aún tiene mucho error, puede elegir ítems óptimos para un nivel equivocado. En CAT multidimensionales, se generaliza maximizando el determinante de la matriz de información posterior (Segall, 2000).
 
-+ Criterios alternativos y estratificados: Incluyen la minimización de la varianza posterior esperada6574 y la estratificación por discriminación (a-stratified), que restringe la selección inicial a estratos de menor discriminación para contrarrestar la "paradoja de atenuación" cuando el error inicial de $\hat{\theta}$ es elevado (@vanderlinden2000).
+- **Criterios Bayesianos:** Incluyen minimizar la varianza posterior esperada (Weiss, 1982; Owen), ponderar la información por la verosimilitud, o maximizar la información esperada ponderada por la probabilidad de acierto y error en el paso siguiente (@barrada2012).
 
-+**Selección con restricciones de contenido:** Para evitar que la selección puramente estadística desequilibre los contenidos del test, se recurre a *testlets*[9] o al enfoque de **tests sombra (** **shadow tests** **)**, en el que un modelo de programación lineal entera 0-1 ensambla en cada paso un test completo que satisface todas las especificaciones y del cual se extrae el ítem óptimo para administrar (@vanderlinden2000)
+- **Información de Kullback-Leibler (Chang y Ying, 1996) y KL ponderada por verosimilitud (Barrada et al., 2009):** Adecuada al inicio del test cuando la estimación es imprecisa, ya que discrimina entre cualquier par de niveles de rasgo y no solo entre valores adyacentes.
+
+- Distancia mínima a la dificultad: Seleccionar el ítem con menor distancia entre $\hat{\theta}$ y $b_i$ (o el punto $\theta_i^{\max}$ donde el ítem alcanza su máxima información).
+
+Conforme aumenta el número de ítems administrados, estos criterios alternativos convergen hacia la selección por máxima información puntual
 
 ## Control de exposición de ítems (*Item Exposure Control*)
 
 Si la selección se rige únicamente por máxima información sin restricciones, todos los examinados sin información auxiliar recibirán el mismo primer ítem y uno de dos segundos ítems posibles, sobreexponiendo una pequeña fracción del banco (riesgo de filtración y conocimiento previo) y dejando sin usar el resto de los ítems (@wainer2000). Para mitigarlo, los algoritmos de control de exposición alteran la selección determinista:
 
-+ **Aleatorización en los primeros pasos (McBride &amp; Martin, 1983):** Seleccionar el primer ítem al azar entre los 5 más informativos, el segundo entre los 4 mejores, y así sucesivamente hasta el quinto ítem.
+- **Aleatorización inicial (McBride y Martin, 1983):** Elegir al azar el primer ítem entre los 5 más informativos, el segundo entre los 4 mejores, y así hasta el quinto. Es simple, pero no controla formalmente las tasas globales de exposición.
 
-+ Control probabilístico de Sympson y Hetter (1985): Asigna a cada ítem $j$ un parámetro de control $k_j$ o $P(A|S)$, calibrado mediante simulaciones iterativas de ajuste, de modo que cuando un ítem es seleccionado como el mejor, solo se administra con probabilidad $P(A|S)$ (comparándola con un número aleatorio uniforme entre 0 y 1), garantizando que su tasa global de exposición $P(A)$ no supere un máximo $r$ preestablecido
+- **Control de tasa máxima ($r^{\max}$) — Sympson y Hetter (1985):** Asigna a cada ítem una probabilidad de administración condicionada a ser seleccionado $P(A|S)$ (o de elegibilidad $P(E_i)$), calibrada mediante simulaciones iterativas para que su exposición global no supere $r^{\max}$. Existen extensiones como el control condicional a la habilidad (Stocking y Lewis; Nering, Davey y Thompson) (@vanderlinden2000), el control simultáneo de $r^{\max}$ y tasa de solapamiento (Chen y Lei, 2005)(@barrada2012), el método de elegibilidad del ítem sin simulaciones previas (van der Linden y Veldkamp, 2004) y el de múltiples tasas máximas crecientes según la posición del ítem (Barrada, Veldkamp y Olea, 2009).
 
-+ Control condicional a la habilidad: Métodos como el enfoque multinomial condicional de Stocking y Lewis o el enfoque híbrido de Nering, Davey y Thompson calculan parámetros de exposición condicionados al nivel de $\theta$ para que el control sea independiente de la distribución de habilidad poblacional.
+- **Métodos estratificados ($\alpha$-estratificado, Chang y Ying, 1999; y variantes):** Dividen el banco en estratos según la discriminación $a$ (o información máxima); al inicio del test restringen el banco presentable a ítems de baja discriminación (cuando $\hat{\theta}$ es inestable) y reservan los más discriminativos para el final, forzando el uso de ítems infraexpuestos (@vanderlinden2000).
+
+- **Método progresivo (@barrada2012):** Combina un componente aleatorio $R_i$ y la información de Fisher $I_i(\hat{\theta})$, comenzando con selección aleatoria y aumentando progresivamente el peso de la información conforme avanza el test.
+
+- **Métodos estocásticos (@barrada2012):** Asigna probabilidades de selección proporcionales a la información de Fisher elevada a una potencia creciente con la posición del ítem.
+
+- **Bancos rotatorios (** **rotating item pools** **):** Ensamblar múltiples bancos operativos desde un banco maestro controlando su solapamiento (@vanderlinden2000).
+
+## Restricciones de contenido
+
+Si la selección se guía solo por criterios estadísticos, categorías con ítems más discriminativos (por ejemplo, problemas de engranajes frente a poleas) monopolizarían la prueba, introduciendo una correlación artificial entre contenido y habilidad y alterando la equivalencia de constructo (@wainer2000). Para evitarlo se encontraron cuatro métodos:
+
+* **Partición del banco y principio minimax (Kingsbury y Zara, 1989, 1991):** Se divide el banco por categorías de contenido y se selecciona el siguiente ítem de la categoría con mayor déficit respecto a la proporción esperada. (En pruebas de longitud fija también pueden asignarse posiciones ordinales fijas o usarse esquemas en espiral y tablas de información separadas por área).
+* **Método de Desviación Ponderada (WDM, Stocking y Swanson, 1993):** Formula todas las especificaciones de contenido e información como cotas inferiores y superiores, seleccionando ítems secuencialmente para minimizar la suma ponderada de desviaciones respecto a dichas cotas (@vanderlinden2000).
+* **Testlets** **(Wainer y Kiely, 1987):** Agrupar ítems ligados a un estímulo o especificación temática en bloques intactos que se seleccionan como unidad (o mediante selección adaptativa interna dentro del *testlet*).
+* **Tests sombra (** **shadow tests** **, van der Linden):** En cada paso se resuelve un modelo de programación lineal entera 0-1 que ensambla un test completo óptimo cumpliendo todas las restricciones no estadísticas (contenido, formato, conteo de palabras, sesgo, tiempo de respuesta), y se administra el ítem óptimo de ese test sombra aún no presentado.
 
 ## Criterio de parada (Stoping Rule)
 
 El algoritmo finaliza la administración del test cuando se cumple alguna de las siguientes reglas:
 
-+ Longitud variable (basada en precisión): La prueba se detiene cuando el error estándar de medida (EEM o $\sigma_{e^*}$) o la varianza posterior cae por debajo de un umbral predeterminado, habitualmente acotado por un número mínimo y máximo de ítems.
+- **Longitud variable (basada en precisión):** La prueba se detiene cuando el error estándar de medida (EEM o $\sigma_{e^*}$) o la varianza posterior cae por debajo de un umbral predeterminado, habitualmente acotado por un número mínimo y máximo de ítems.
 
-+ **Longitud fija:** La prueba termina al alcanzar un número fijo de ítems (por ejemplo, 15 o 30), aunque esto suele producir una precisión desigual a lo largo de la escala de habilidad.
+- **Longitud fija:** La prueba termina al alcanzar un número fijo de ítems (por ejemplo, 15 o 30), aunque esto suele producir una precisión desigual a lo largo de la escala de habilidad.
 
-+ Criterio de clasificación (tests de maestría): En los tests adaptativos de maestría (AMT y ASMT), la administración se detiene en el momento en que la diferencia entre $\theta$ y el punto de corte $\theta_c$ se estima con suficiente certeza o cuando la pérdida esperada de tomar una decisión de dominio (master o non-master) es menor que el coste de continuar evaluando.
+- Criterio de clasificación (tests de maestría): En los tests adaptativos de maestría (AMT y ASMT), la administración se detiene en el momento en que la diferencia entre $\theta$ y el punto de corte $\theta_c$ se estima con suficiente certeza o cuando la pérdida esperada de tomar una decisión de dominio (master o non-master) es menor que el coste de continuar evaluando.
+
+- **Aportación marginal mínima:** Finaliza si la ganancia de precisión que ofrecerían los ítems restantes es inferior a un límite establecido (@barrada2012).
+
+- **Límite de tiempo:** Aunque van der Linden menciona la inclusión de restricciones de tiempo de respuesta dentro de los *shadow tests* para evitar la rapidez diferencial (*differential speededness*)(@vanderlinden2000), **la regla de parada por límite de tiempo total del examen no aparece desarrollada explícitamente en los documentos cargados**.
+
+# Evaluación del desempeño de CAT
+
+# Implementación básica
+
+# Ventajas, limitaciones y aplicaciones
+
+# Conclusiones
 
 # Referencias
